@@ -1,0 +1,15 @@
+---
+interface Props {
+	char?: '/' | '|'
+	/**
+	 * When true, render " X " with spaces (inline category/pager rows).
+	 * Nav/footer use flex gap + bare "/" — leave spaced false there.
+	 */
+	spaced?: boolean
+}
+
+const { char = '/', spaced = char === '|' } = Astro.props
+const text = spaced ? ` ${char} ` : char
+---
+
+<span class="sep text-nord-polar-3" aria-hidden="true">{text}</span>

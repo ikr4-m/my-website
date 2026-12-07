@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro'
+import PostList from '../../../../components/PostList.astro'
+import Pagination from '../../../../components/Pagination.astro'
+import { postsByCategory, paginate } from '../../../../lib/posts'
+
+const category = Astro.params.category
+if (!category) {
+	return new Response(null, { status: 404, statusText: 'Not Found' })
+}
+
+const catePosts = postsByCategory(category)
+if (catePosts.length === 0) {
+	return new Response(null, { status: 404, statusText: 'Not Found' })
+}
+
+const { pages, totalPages } = paginate(catePosts)
+const posts = pages[0] ?? []
+const base = `/blog/categories/${category}`
+---
+
+<BaseLayout title="~/explore" location="categories">
+	<h1>Post that satisfy with {category}:</h1>
+	<PostList posts={posts} />
+	<Pagination
+		current={1}
+		totalPages={totalPages}
+		firstHref={base}
+		pageHref={(n) => `${base}/page/${n}`}
+	/>
+</BaseLayout>

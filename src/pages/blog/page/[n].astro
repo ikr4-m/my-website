@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro'
+import PostList from '../../../components/PostList.astro'
+import Pagination from '../../../components/Pagination.astro'
+import { listPosts, paginate, parsePageParam } from '../../../lib/posts'
+
+const raw = Astro.params.n
+const page = parsePageParam(raw)
+if (page === null) {
+	return new Response(null, { status: 404, statusText: 'Not Found' })
+}
+if (page === 1) {
+	return Astro.redirect('/blog', 301)
+}
+
+const { pages, totalPages } = paginate(listPosts())
+if (page > totalPages) {
+	return new Response(null, { status: 404, statusText: 'Not Found' })
+}
+
+const posts = pages[page - 1] ?? []
+---
+
+<BaseLayout title="~/blog" location="blog">
+	<PostList posts={posts} />
+	<Pagination
+		current={page}
+		totalPages={totalPages}
+		firstHref="/blog"
+		pageHref={(n) => `/blog/page/${n}`}
+	/>
+</BaseLayout>

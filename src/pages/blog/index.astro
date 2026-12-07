@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import PostList from '../../components/PostList.astro'
+import Pagination from '../../components/Pagination.astro'
+import { listPosts, paginate } from '../../lib/posts'
+
+const { pages, totalPages } = paginate(listPosts())
+const posts = pages[0] ?? []
+---
+
+<BaseLayout title="~/blog" location="blog">
+	<PostList posts={posts} />
+	<Pagination
+		current={1}
+		totalPages={totalPages}
+		firstHref="/blog"
+		pageHref={(n) => `/blog/page/${n}`}
+	/>
+</BaseLayout>

@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro'
+import Sep from '../../../components/Sep.astro'
+import { listCategories } from '../../../lib/posts'
+
+const categories = listCategories()
+---
+
+<BaseLayout title="~/explore" location="categories">
+	<p>Categories in this blog:</p>
+	<p>
+		{categories.map((category, i) => (
+			<>{i > 0 ? <Sep char="|" /> : null}<a href={`/blog/categories/${category}`}>{category}</a></>
+		))}
+	</p>
+</BaseLayout>

@@ -1,0 +1,28 @@
+---
+import Sep from './Sep.astro'
+
+interface Props {
+	/** 1-based current page */
+	current: number
+	totalPages: number
+	/** href for page 1 */
+	firstHref: string
+	/** href builder for page n (n >= 2) */
+	pageHref: (n: number) => string
+}
+
+const { current, totalPages, firstHref, pageHref } = Astro.props
+---
+
+{
+	totalPages > 1 && (
+		<p>
+			{Array.from({ length: totalPages }, (_, i) => i + 1).map((n) => (
+				<>{n > 1 ? <Sep char="|" /> : null}<a
+					href={n === 1 ? firstHref : pageHref(n)}
+					class:list={[n === current && 'bg-nord-aurora-0 text-nord-snow-0 px-2']}
+				>{n}</a></>
+			))}
+		</p>
+	)
+}

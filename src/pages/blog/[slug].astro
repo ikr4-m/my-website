@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import Sep from '../../components/Sep.astro'
+import { getPost } from '../../lib/posts'
+import { localizeDate } from '../../lib/date'
+
+const slug = Astro.params.slug
+if (!slug) {
+	return new Response(null, { status: 404, statusText: 'Not Found' })
+}
+
+const post = getPost(slug)
+if (!post) {
+	return new Response(null, { status: 404, statusText: 'Not Found' })
+}
+
+const { meta, Content } = post
+const ContentComp = Content as any
+const lastUpdate = meta.last_updated
+	? `. Last update on ${localizeDate(meta.last_updated)}.`
+	: ''
+const ogImage = meta.thumbnail ?? '/img/b&w.png'
+---
+
+<BaseLayout
+	title="~/blog"
+	location="blog"
+	ogTitle={`~ikram/blog - ${meta.title}`}
+	ogDescription={meta.description}
+	ogImage={ogImage}
+	pageTitle={`Ikram's Website - ~/blog`}
+>
+	<h1 class="lg:text-5xl md:text-4xl text-3xl font-bold underline mb-4">
+		{meta.title}
+	</h1>
+	<p>Post from {localizeDate(meta.date)}{lastUpdate}</p>
+	<p class="text-center">
+		{meta.categories.map((category, i) => (
+			<>{i > 0 ? <Sep char="|" /> : null}<a href={`/blog/categories/${category}`}>{category}</a></>
+		))}
+	</p>
+	<div class="main-post-content">
+		<ContentComp />
+	</div>
+</BaseLayout>

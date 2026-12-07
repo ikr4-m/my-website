@@ -1,0 +1,111 @@
+---
+import type { WebsiteNavigator } from '../lib/types'
+import { headerMenu, footerMenu } from '../lib/menus'
+import Sep from '../components/Sep.astro'
+import font400 from '@fontsource/inconsolata/files/inconsolata-latin-400-normal.woff2?url'
+import font700 from '@fontsource/inconsolata/files/inconsolata-latin-700-normal.woff2?url'
+import '../styles/fonts.scss'
+import '../styles/app.scss'
+
+interface Props {
+	title?: string
+	description?: string
+	location?: WebsiteNavigator
+	ogTitle?: string
+	ogDescription?: string
+	ogImage?: string
+	pageTitle?: string
+}
+
+const {
+	title = '~ikram',
+	description = 'My "beloved" website',
+	location = 'lost',
+	ogTitle,
+	ogDescription,
+	ogImage = '/img/b&w.png',
+	pageTitle
+} = Astro.props
+
+const resolvedOgTitle = ogTitle ?? title
+const resolvedOgDescription = ogDescription ?? description
+const fullTitle = pageTitle ?? `Ikram's Website - ${title}`
+const year = new Date().getFullYear()
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta property="theme-color" content="#2E3440" />
+		<meta property="og:type" content="website" />
+		<meta property="og:image" content={ogImage} />
+		<meta property="og:title" content={resolvedOgTitle} />
+		<meta property="og:description" content={resolvedOgDescription} />
+		<meta property="twitter:title" content={resolvedOgTitle} />
+		<meta property="twitter:description" content={resolvedOgDescription} />
+		{ogImage !== '/img/b&w.png' && (
+			<meta property="twitter:image:src" content={ogImage} />
+		)}
+		<link
+			rel="preload"
+			href={font400}
+			as="font"
+			type="font/woff2"
+			crossorigin
+		/>
+		<link
+			rel="preload"
+			href={font700}
+			as="font"
+			type="font/woff2"
+			crossorigin
+		/>
+		<title>{fullTitle}</title>
+	</head>
+	<body class="bg-nord-snow-1">
+		<div class="md:container md:mx-auto md:w-3/4 lg:w-1/2 p-3 text-nord-polar-1 xl:text-xl">
+			<div class="grid md:grid-cols-2 grid-cols-1 md:gap-4 gap-1">
+				<p class="md:text-4xl text-2xl md:text-left text-center text-nord-polar-0">
+					{title}
+				</p>
+				<div class="flex">
+					<nav class="chrome-links md:ml-auto md:mr-0 m-auto" aria-label="Main">
+						{headerMenu.map((header, i) => (
+							<>{i > 0 ? <Sep /> : null}<a
+								href={header.link}
+								class:list={[
+									'text-nord-polar-3',
+									location === header.location &&
+										'bg-nord-aurora-0 text-nord-snow-0'
+								]}>{header.name}</a></>
+						))}
+					</nav>
+				</div>
+			</div>
+			<div class="block h-px bg-nord-polar-0 mt-1 mb-5"></div>
+
+			<slot />
+
+			<div class="block h-px bg-nord-polar-0 mb-1 mt-5"></div>
+			<div class="grid md:grid-cols-2 grid-cols-1 md:gap-4 gap-1 text-sm">
+				<p class="md:text-left text-center text-nord-polar-3">
+					(C) 2023 - {year} - Made with ❤️.
+				</p>
+				<div class="flex">
+					<nav class="chrome-links md:ml-auto md:mr-0 m-auto" aria-label="Social">
+						{footerMenu.map((footer, i) => (
+							<>{i > 0 ? <Sep /> : null}<a
+								href={footer.link}
+								target="_blank"
+								rel="noopener noreferrer"
+								class="text-nord-polar-3">{footer.name}</a></>
+						))}
+					</nav>
+				</div>
+			</div>
+		</div>
+	</body>
+</html>
