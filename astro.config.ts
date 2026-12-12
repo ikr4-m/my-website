@@ -1,8 +1,14 @@
 import { defineConfig } from 'astro/config'
 import node from '@astrojs/node'
+import vercel from '@astrojs/vercel'
 import tailwind from '@astrojs/tailwind'
 import remarkToc from 'remark-toc'
 import rehypeSlug from 'rehype-slug'
+
+// Vercel sets VERCEL=1 during build; manual/VPS keeps Node standalone.
+const adapter = process.env.VERCEL
+	? vercel()
+	: node({ mode: 'standalone' })
 
 export default defineConfig({
 	image: {
@@ -10,7 +16,7 @@ export default defineConfig({
 		service: { entrypoint: 'astro/assets/services/noop' }
 	},
 	output: 'server',
-	adapter: node({ mode: 'standalone' }),
+	adapter,
 	integrations: [tailwind({ applyBaseStyles: false })],
 	markdown: {
 		remarkPlugins: [remarkToc],
