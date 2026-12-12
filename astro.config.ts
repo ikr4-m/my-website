@@ -1,7 +1,8 @@
 import { defineConfig } from 'astro/config'
 import node from '@astrojs/node'
 import vercel from '@astrojs/vercel'
-import tailwind from '@astrojs/tailwind'
+import { unified } from '@astrojs/markdown-remark'
+import tailwindcss from '@tailwindcss/vite'
 import remarkToc from 'remark-toc'
 import rehypeSlug from 'rehype-slug'
 
@@ -17,10 +18,14 @@ export default defineConfig({
 	},
 	output: 'server',
 	adapter,
-	integrations: [tailwind({ applyBaseStyles: false })],
+	vite: {
+		plugins: [tailwindcss()]
+	},
 	markdown: {
-		remarkPlugins: [remarkToc],
-		rehypePlugins: [rehypeSlug],
+		processor: unified({
+			remarkPlugins: [remarkToc],
+			rehypePlugins: [rehypeSlug]
+		}),
 		shikiConfig: {
 			theme: 'nord',
 			wrap: false

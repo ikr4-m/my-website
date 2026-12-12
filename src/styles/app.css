@@ -1,19 +1,37 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+/* Former tailwind.config.js theme → CSS-first @theme */
+@theme {
+	--color-nord-polar-0: #2e3440;
+	--color-nord-polar-1: #3b4252;
+	--color-nord-polar-2: #434c5e;
+	--color-nord-polar-3: #4c566a;
+	--color-nord-snow-0: #d8dee9;
+	--color-nord-snow-1: #e5e9f0;
+	--color-nord-snow-2: #eceff4;
+	--color-nord-frost-0: #8fbcbb;
+	--color-nord-frost-1: #88c0d0;
+	--color-nord-frost-2: #81a1c1;
+	--color-nord-frost-3: #5e81ac;
+	--color-nord-aurora-0: #bf616a;
+	--color-nord-aurora-1: #d08770;
+	--color-nord-aurora-2: #ebcb8b;
+	--color-nord-aurora-3: #a3be8c;
+	--color-nord-aurora-4: #b48ead;
+}
 
 body {
 	font-family: Inconsolata, ui-monospace, monospace;
 }
 
 a {
-	color: theme('colors.nord.frost.3');
+	color: var(--color-nord-frost-3);
 }
 
 a:hover,
 button:hover {
-	background-color: theme('colors.nord.polar.0');
-	color: theme('colors.nord.snow.0');
+	background-color: var(--color-nord-polar-0);
+	color: var(--color-nord-snow-0);
 	padding-left: 0.5rem;
 	padding-right: 0.5rem;
 }
@@ -84,7 +102,7 @@ button:hover {
 		td,
 		th {
 			@apply p-2;
-			border-bottom: 1px solid theme('colors.nord.polar.1');
+			border-bottom: 1px solid var(--color-nord-polar-1);
 		}
 
 		tr:hover {
