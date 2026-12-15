@@ -7,13 +7,13 @@ const posts = listPosts()
 	.slice(0, 5)
 	.map((x) => ({
 		...x,
-		title: x.title.length > 13 ? `${x.title.slice(0, 10)}...` : x.title
+		title: x.title.length > 13 ? `${x.title.slice(0, 25)}...` : x.title
 	}))
 
 const nick = `~${randomizeNickname()}`
 ---
 
-<BaseLayout client:load title={nick} location="index">
+<BaseLayout title={nick} location="index">
 	<div class="container mx-auto px-5 py-10">
 		<div class="grid md:grid-cols-2 grid-cols-1">
 			<div class="flex px-10 md:border-r md:pb-0 pb-3 border-nord-polar-3">
@@ -39,7 +39,8 @@ const nick = `~${randomizeNickname()}`
 						{
 							posts.map((post) => (
 								<p>
-									[ {post.date} ] -{' '}
+                  <span>[ {post.date} ]</span>
+                  <br/>
 									<a href={`/blog/${post.slug}`}>{post.title}</a>
 								</p>
 							))
