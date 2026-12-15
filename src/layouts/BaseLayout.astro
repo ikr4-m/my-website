@@ -66,7 +66,7 @@ const year = new Date().getFullYear()
 		<title>{fullTitle}</title>
 	</head>
 	<body class="bg-nord-snow-1">
-		<div class="md:container md:mx-auto md:w-3/4 lg:w-1/2 p-3 text-nord-polar-1 xl:text-xl">
+    <div class="md:container md:mx-auto md:w-3/4 lg:w-3/5 xl:w-1/2 p-3 text-nord-polar-1 xl:text-xl">
 			<div class="md:flex max-md:flex-col md:justify-between">
 				<p class="md:text-4xl text-2xl md:text-left text-center text-nord-polar-0">
 					{title}
@@ -90,11 +90,11 @@ const year = new Date().getFullYear()
 			<slot />
 
 			<div class="block h-px bg-nord-polar-0 mb-1 mt-5"></div>
-			<div class="grid md:grid-cols-2 grid-cols-1 md:gap-4 gap-1 text-sm">
-				<p class="md:text-left text-center text-nord-polar-3">
+			<div class="md:flex max-md:flex-col md:justify-between">
+				<p class="md:text-left text-center text-nord-polar-3 my-auto">
 					(C) 2023 - {year} - Made with ❤️.
 				</p>
-				<div class="flex">
+				<div class="flex my-auto">
 					<nav class="chrome-links md:ml-auto md:mr-0 m-auto" aria-label="Social">
 						{footerMenu.map((footer, i) => (
 							<>{i > 0 ? <Sep /> : null}<a

@@ -4,50 +4,42 @@ import randomizeNickname from '../lib/randomizeNickname'
 import { listPosts } from '../lib/posts'
 
 const posts = listPosts()
-	.slice(0, 5)
-	.map((x) => ({
-		...x,
-		title: x.title.length > 13 ? `${x.title.slice(0, 25)}...` : x.title
-	}))
-
 const nick = `~${randomizeNickname()}`
 ---
 
 <BaseLayout title={nick} location="index">
-	<div class="container mx-auto px-5 py-10">
-		<div class="grid md:grid-cols-2 grid-cols-1">
-			<div class="flex px-10 md:border-r md:pb-0 pb-3 border-nord-polar-3">
-				<div class="m-auto">
-					<div class="flex">
-						<img
-							src="/img/portrait.webp"
-							alt="pict"
-							class="m-auto rounded-full h-1/2 w-1/2"
-						/>
-					</div>
-          <p class="text-center pt-5 text-xl font-bold">{nick}</p>
-					<div class="text-center text-sm">
-						Ordinary person that like to destroying someone project and trying weird tech.
-					</div>
-				</div>
-			</div>
+  <div class="grid md:grid-cols-2 grid-cols-1 px-5 py-10 mx-auto">
+    <div class="flex px-10 md:border-r md:pb-0 pb-3 border-nord-polar-3">
+      <div class="m-auto">
+        <div class="flex">
+          <img
+            src="/img/portrait.webp"
+            alt="pict"
+            class="m-auto rounded-full h-1/2 w-1/2"
+          />
+        </div>
+        <p class="text-center pt-5 text-xl font-bold">{nick}</p>
+        <div class="text-center text-sm">
+          Ordinary person that like to destroying someone project and trying weird tech.
+        </div>
+      </div>
+    </div>
 
-			<div class="flex md:border-l md:pt-0 pt-3 border-nord-polar-3 px-7">
-				<div class="m-auto">
-					<p class="text-xl text-center">Recent Posts</p>
-					<div class="text-sm text-center">
-						{
-							posts.map((post) => (
-								<p>
-                  <span>[ {post.date} ]</span>
-                  <br/>
-									<a href={`/blog/${post.slug}`}>{post.title}</a>
-								</p>
-							))
-						}
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
+    <div class="flex md:border-l md:pt-0 pt-3 border-nord-polar-3 px-7">
+      <div class="m-auto">
+        <p class="text-xl text-center">Recent Posts</p>
+        <div class="text-sm text-center">
+          {
+            posts.map((post) => (
+              <p>
+                <span>[ {post.date} ]</span>
+                <br/>
+                <a class="mx-auto max-w-[35ch] line-clamp-1" href={`/blog/${post.slug}`}>{post.title}</a>
+              </p>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
 </BaseLayout>
