@@ -118,3 +118,31 @@ button:hover {
 		}
 	}
 }
+
+/* Tooltip typeshit */
+.tip {
+  position: relative;
+  cursor: help;
+}
+.tip::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  translate: -50% -4px;
+  white-space: normal;
+  width: max-content;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  background: var(--color-nord-polar-0);
+  color: var(--color-nord-snow-2);
+  font-size: 0.875rem;
+  opacity: 0;
+  pointer-events: none;
+  max-width: 30ch;
+  text-align: center;
+}
+.tip:hover::after,
+.tip:focus-visible::after {
+  opacity: 1;
+}
