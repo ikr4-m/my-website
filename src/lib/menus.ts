@@ -2,10 +2,10 @@ import type { HeaderFooterMenu } from './types'
 
 export const headerMenu: HeaderFooterMenu[] = [
 	{ name: '~', link: '/', location: 'index' },
-	{ name: 'work', link: '/work', location: 'services' },
 	{ name: 'blog', link: '/blog', location: 'blog' },
-	{ name: 'til', link: '/til', location: 'til' },
 	{ name: 'about', link: '/about', location: 'about' },
+	{ name: 'til', link: '/til', location: 'til' },
+	{ name: 'work', link: '/work', location: 'services' },
 ]
 
 export const footerMenu: HeaderFooterMenu[] = [

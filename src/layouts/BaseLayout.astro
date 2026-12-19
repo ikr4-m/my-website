@@ -31,6 +31,11 @@ const resolvedOgTitle = ogTitle ?? title
 const resolvedOgDescription = ogDescription ?? description
 const fullTitle = pageTitle ?? `${title} | munn.sh`
 const year = new Date().getFullYear()
+
+const webBanner = [
+  { link: '/', src: '/badge/web_banner_8831.gif', alt: 'My Banner' },
+  { link: 'https://notbyai.fyi/#not-by-ai-mission', src: '/badge/Written-By-Human-Not-By-AI-Badge-black.png', alt: 'Written By Human' },
+]
 ---
 
 <!doctype html>
@@ -90,7 +95,7 @@ const year = new Date().getFullYear()
 			<slot />
 
       <div class="block h-px bg-nord-polar-0 mb-1 mt-8" />
-			<div class="!text-lg md:flex max-md:flex-col md:justify-between pb-2">
+			<div class="!text-lg md:flex max-md:flex-col md:justify-between">
 				<p class="md:text-left text-center text-nord-polar-3 my-auto">
 					(C) 2023 - {year} - Made with ❤️.
 				</p>
@@ -106,6 +111,13 @@ const year = new Date().getFullYear()
 					</nav>
 				</div>
 			</div>
+      <div class="flex flex-wrap my-4 justify-center align-center gap-5">
+        {webBanner.map(v => (
+          <a class="my-auto" href={v.link} target="_blank" rel="noopener noreferrer">
+            <img src={v.src} alt={v.alt} width="128" height="71" class="my-auto" />
+          </a>
+        ))}
+      </div>
 		</div>
 	</body>
 </html>

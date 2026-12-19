@@ -1,8 +1,9 @@
+export const Nickname = [
+  'ikr4m', 'ikram', 'munn', 'do4_1bu',
+]
+
 const randomizeNickname = (): string => {
-  const nickname = [
-    'ikr4m', 'ikram', 'munn', 'do4_1bu',
-  ]
-  return nickname[Math.floor(Math.random() * nickname.length)]
+  return Nickname[Math.floor(Math.random() * Nickname.length)]
 }
 
 export default randomizeNickname
