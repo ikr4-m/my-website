@@ -95,12 +95,12 @@ const webBanner = [
 			<slot />
 
       <div class="block h-px bg-nord-polar-0 mb-1 mt-8" />
-			<div class="!text-lg md:flex max-md:flex-col md:justify-between">
-				<p class="md:text-left text-center text-nord-polar-3 my-auto">
+			<div class="!text-lg md:flex max-xl:flex-col md:justify-between">
+				<p class="xl:text-left text-center text-nord-polar-3 my-auto">
 					(C) 2023 - {year} - Made with ❤️.
 				</p>
 				<div class="flex my-auto">
-					<nav class="chrome-links md:ml-auto md:mr-0 m-auto" aria-label="Social">
+					<nav class="chrome-links xl:ml-auto xl:mr-0 m-auto" aria-label="Social">
 						{footerMenu.map((footer, i) => (
 							<>{i > 0 ? <Sep /> : null}<a
 								href={footer.link}

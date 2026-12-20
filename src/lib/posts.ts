@@ -17,12 +17,17 @@ function slugFromPath(path: string): string {
 	return base.replace(/\.md$/i, '')
 }
 
-export function listPosts(): PostMeta[] {
+export function listPosts(limit: number = 0): PostMeta[] {
 	const posts: PostMeta[] = []
+  let count = 1;
 	for (const [path, mod] of Object.entries(modules)) {
 		const fm = mod.frontmatter
+
 		if (!fm?.published) continue
 		posts.push({ ...fm, slug: slugFromPath(path) })
+
+    if (limit !== 0 && count >= limit) break
+    count++
 	}
 	return posts.sort(
 		(a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()

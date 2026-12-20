@@ -3,15 +3,36 @@ import BaseLayout from '../layouts/BaseLayout.astro'
 import randomizeNickname from '../lib/randomizeNickname'
 import { listPosts } from '../lib/posts'
 
-const posts = listPosts()
+const posts = listPosts(10)
 const nick = `~${randomizeNickname()}`
 ---
 
 <BaseLayout title={nick} location="index">
-  <p>Hello World!</p>
-  <p>
-    <span>I'm the man with the bunch of </span>
-    <span class="text-[var(--color-nord-frost-3)] tip" data-tip="Try to refresh the browser and look up to the title 😉">nicks.</span>
-    <span> Want to reach me? Links are in the footer.</span>
-  </p>
+  <div class="main-post-content">
+    <p>Hello World!</p>
+    <p>
+      <span>I'm the man with a bunch of </span>
+      <span class="text-[var(--color-nord-frost-3)] tip" data-tip="Try to refresh the browser and look up to the title 😉">nicks</span>
+      <span>. Want to reach me? Links are in the footer.</span>
+    </p>
+
+    <hr class="max-w-1/2 mx-auto my-10" />
+
+    <h1>Today I Learned</h1>
+    <p>
+      <span>Lorem ipsum dolor sit amet</span>
+      <br />
+      <span class="text-sm text-right !w-full block">Monday, 01 January 2027</span>
+    </p>
+
+    <hr class="max-w-1/2 mx-auto my-10" />
+
+    <h1>Recent Posts</h1>
+    {posts.map(v => (
+      <div class="flex max-md:flex-col md:gap-5 justify-between max-md:mt-2">
+        <a href={`/blog/${v.slug}`} class="md:max-w-2/3 max-md:text-center">{v.title}</a>
+        <span class="max-md:text-center !max-md:w-full">[ {v.date} ]</span>
+      </div>
+    ))}
+  </div>
 </BaseLayout>

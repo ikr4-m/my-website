@@ -14,5 +14,5 @@ export const footerMenu: HeaderFooterMenu[] = [
 	{ name: 'IG', link: 'https://www.instagram.com/ikr.4m_/' },
 	{ name: 'LI', link: 'https://www.linkedin.com/in/ikramullah-ikram/' },
 	{ name: 'GPG', link: 'https://github.com/ikr4-m.gpg' },
-	{ name: '📧', link: 'mailto:hi@munn.sh' }
+	{ name: 'MAIL', link: 'mailto:hi@munn.sh' }
 ]
