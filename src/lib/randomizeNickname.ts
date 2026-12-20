@@ -1,6 +1,4 @@
-export const Nickname = [
-  'ikr4m', 'ikram', 'munn', 'do4_1bu',
-]
+import { Nickname } from './consts'
 
 const randomizeNickname = (): string => {
   return Nickname[Math.floor(Math.random() * Nickname.length)]

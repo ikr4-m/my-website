@@ -17,6 +17,8 @@ function slugFromPath(path: string): string {
 	return base.replace(/\.md$/i, '')
 }
 
+// TODO: This shit will be exploded later if my post is above 500-ish.
+// Will fix this later, too lazy lah.
 export function listPosts(limit: number = 0): PostMeta[] {
 	const posts: PostMeta[] = []
   let count = 1;
