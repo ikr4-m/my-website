@@ -20,6 +20,7 @@ export type WebsiteNavigator =
   | 'services'
   | 'til'
   | 'about'
+  | 'lab'
 
 export interface HeaderFooterMenu {
 	name: string
