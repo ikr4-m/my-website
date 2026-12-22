@@ -2,9 +2,21 @@
 import BaseLayout from '../layouts/BaseLayout.astro'
 import randomizeNickname from '../lib/randomizeNickname'
 import { listPosts } from '../lib/posts'
+import { getLatestTil, renderTilBody } from '../lib/til'
 
 const posts = listPosts(10)
 const nick = `~${randomizeNickname()}`
+
+const latestTils = getLatestTil()
+const latestTilHtmls = await Promise.all(
+	latestTils.map((til) => renderTilBody(til.body))
+)
+const latestTilDate = latestTils[0]?.date.toLocaleDateString('en-GB', {
+	weekday: 'long',
+	day: '2-digit',
+	month: 'long',
+	year: 'numeric'
+})
 ---
 
 <BaseLayout title={nick} location="index">
@@ -19,11 +31,19 @@ const nick = `~${randomizeNickname()}`
     <hr class="max-w-1/2 mx-auto my-10" />
 
     <h1>Today I Learned</h1>
-    <p>
-      <span>Lorem ipsum dolor sit amet</span>
-      <br />
-      <span class="text-sm text-right !w-full block">Monday, 01 January 2027</span>
-    </p>
+    {latestTilHtmls.length > 0 ? (
+      <div>
+        {latestTilHtmls.map((html, i) => (
+          <>
+            {i > 0 && <hr class="max-w-1/4 mx-auto my-6 opacity-50" />}
+            <div set:html={html} />
+          </>
+        ))}
+        <span class="text-sm text-right !w-full block">{latestTilDate}</span>
+      </div>
+    ) : (
+      <p>Nothing yet.</p>
+    )}
 
     <hr class="max-w-1/2 mx-auto my-10" />
 

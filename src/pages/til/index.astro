@@ -1,9 +1,54 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro'
+import { localizeDate } from '../../lib/date'
+import { listTilYears, getTilByYear, renderTilBody } from '../../lib/til'
+
+const currentYear = new Date().getFullYear()
+const availableYears = listTilYears().filter((year) => year <= currentYear)
+const [activeYear, ...archiveYears] = availableYears
+
+const items = activeYear
+	? await Promise.all(
+			getTilByYear(activeYear).map(async (item) => ({
+				date: item.date,
+				html: await renderTilBody(item.body)
+			}))
+		)
+	: []
 ---
 
 <BaseLayout title="~/til" location="til">
   <div class="main-post-content">
-    <p>Placeholder. Implemented later.</p>
+    {!activeYear ? ( <p>Nothing here yet.</p>) : (
+      <section>
+        <h1>What I've Learned in {activeYear}</h1>
+        {items.map((item) => (
+          <article class="mb-8">
+            <h3 class="text-sm opacity-75 block mb-2">
+              <time datetime={item.date.toISOString()}>
+                {localizeDate(item.date.toISOString())}
+              </time>
+            </h3>
+            <div set:html={item.html} />
+          </article>
+        ))}
+      </section>
+    )}
+
+    {archiveYears.length > 0 && (
+      <>
+        <hr class="max-w-1/2 mx-auto my-10" />
+        <section>
+          <h2>Archive</h2>
+          <ul>
+            {archiveYears.map((year) => (
+              <li>
+                <a href={`/til/${year}`}>{year}</a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </>
+    )}
   </div>
 </BaseLayout>

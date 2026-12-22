@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import { localizeDate } from '../../lib/date'
+import { getTilByYear, listTilYears, renderTilBody } from '../../lib/til'
+
+const { year: rawYear } = Astro.params
+const isValidYear = rawYear !== undefined && /^\d{4}$/.test(rawYear)
+const year = isValidYear ? Number(rawYear) : NaN
+
+if (!isValidYear || !listTilYears().includes(year)) {
+	return new Response(null, { status: 404 })
+}
+
+const items = await Promise.all(
+	getTilByYear(year).map(async (item) => ({
+		date: item.date,
+		html: await renderTilBody(item.body)
+	}))
+)
+---
+
+<BaseLayout title={`~/til/${year}`} location="til">
+  <div class="main-post-content">
+    <h1>What I've Learned in {year}</h1>
+    <p class="text-sm mb-8">
+      <a href="/til">&larr; Back to latest</a>
+    </p>
+
+    {items.length === 0 && <p>Nothing here yet.</p>}
+
+    {items.map((item) => (
+      <article class="mb-8">
+        <h3 class="text-sm opacity-75 block mb-2">
+          <time datetime={item.date.toISOString()}>
+            {localizeDate(item.date.toISOString())}
+          </time>
+        </h3>
+        <div set:html={item.html} />
+      </article>
+    ))}
+  </div>
+</BaseLayout>
