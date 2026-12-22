@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import Sep from '../../components/Sep.astro'
+import randomizeNickname from '../../lib/randomizeNickname'
+
+const nick = randomizeNickname()
+
+const now = [
+  'Rebuilding this site with Astro 7 and Tailwind 4.',
+  '"Paginya earning, malamnya yearning.".',
+  '20++ tahun pengalaman tinggal di shithole (red: Sudiang).',
+  'Didn\'t like playing FPS, but I can sit 24 hours to play AFK Game or grinding like game.',
+  '5 years in a row using CachyOS as a daliy driver OS.',
+  'Currently using Stencil Tern, Antigravity, OMP, and Cursor to let AI take over my job.',
+  'Still tinkering how tf yall can implement proper monitoring?????',
+]
+
+const links = [
+	{ title: 'Facebook', url: 'https://fb.me/ikram.sekai' },
+  { title: 'X/Twitter', url: 'https://x.com/d04_1bu' },
+	{ title: 'Instagram', url: 'https://www.instagram.com/ikr.4m_/' },
+]
+---
+
+<BaseLayout title="~/about" location="about">
+  <div class="main-post-content">
+    <p>
+    <span>Hello, I'm Ikramullah "</span>
+      <span class="text-[var(--color-nord-frost-3)] tip" data-tip="Try to refresh the browser and look up to the title 😉">{nick}</span>
+      <span>" Latif. Random man that including sleep as an important hobby.</span>
+    </p>
+    <p>Love doing tinkering, engineering, and also gaming. Spending most of the time to create and destroy my/our/their project to satisfy my curiosity.</p>
+
+    <h2>Now</h2>
+    <ul>
+      {now.map(v => (<li>{v}</li>))}
+    </ul>
+    <img
+      class="w-1/2 mx-auto"
+      src="/img/about/fb-meme.jpg"
+      src="Aku tidak bisa hidup tanpa fesbuk"
+      />
+
+    <h2>Links</h2>
+    <p>
+      {links.map((v, i) => (
+        <>{i > 0 ? <Sep char="|" /> : null}<a href={v.url}>{v.title}</a></>
+      ))}
+    </p>
+
+    <h2>About this site</h2>
+    <p>
+      Built in Astro, Tailwind, with Nord color scheme, and Inconsolata.
+    </p>
+    <p>
+      AI Disclosure: <br />
+      Most of the time the logic, tech stack decision, content, and layout is written by myself. The commit message most of the time written by AI Agent. Docs exploration and grilling ideas also most of the time using AI Agents.
+    </p>
+    <img
+      class="w-1/2 mx-auto"
+      src="/img/about/fb-report-meme.jpg"
+      src="Aku tidak bisa hidup tanpa fesbuk"
+      />
+  </div>
+</BaseLayout>
