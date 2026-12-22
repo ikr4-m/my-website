@@ -2,6 +2,8 @@
 import BaseLayout from '../../layouts/BaseLayout.astro'
 import Sep from '../../components/Sep.astro'
 import randomizeNickname from '../../lib/randomizeNickname'
+import { fetchLatestGitCommit } from '../../lib/git'
+import { GitRepositoryUrl } from '../../lib/consts'
 
 const nick = randomizeNickname()
 
@@ -20,6 +22,8 @@ const links = [
   { title: 'X/Twitter', url: 'https://x.com/d04_1bu' },
 	{ title: 'Instagram', url: 'https://www.instagram.com/ikr.4m_/' },
 ]
+
+const latestGit = await fetchLatestGitCommit()
 ---
 
 <BaseLayout title="~/about" location="about">
@@ -55,6 +59,16 @@ const links = [
     <p>
       AI Disclosure: <br />
       Most of the time the logic, tech stack decision, content, and layout is written by myself. The commit message most of the time written by AI Agent. Docs exploration and grilling ideas also most of the time using AI Agents.
+    </p>
+    <h3>State of the site</h3>
+    <p>
+      <span>{latestGit.actor} - {latestGit.sha}</span>
+      <br />
+      <span>at {latestGit.date.toISOString()}</span>
+      <br />
+      <span>says: {latestGit.message}</span>
+      <br />
+      <a href={GitRepositoryUrl}>{GitRepositoryUrl}</a>
     </p>
     <img
       class="w-1/2 mx-auto"
