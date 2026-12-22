@@ -3,43 +3,36 @@ import BaseLayout from '../layouts/BaseLayout.astro'
 import randomizeNickname from '../lib/randomizeNickname'
 import { listPosts } from '../lib/posts'
 
-const posts = listPosts()
+const posts = listPosts(10)
 const nick = `~${randomizeNickname()}`
 ---
 
 <BaseLayout title={nick} location="index">
-  <div class="grid md:grid-cols-2 grid-cols-1 px-5 py-10 mx-auto">
-    <div class="flex px-10 md:border-r md:pb-0 pb-3 border-nord-polar-3">
-      <div class="m-auto">
-        <div class="flex">
-          <img
-            src="/img/portrait.webp"
-            alt="pict"
-            class="m-auto rounded-full h-1/2 w-1/2"
-          />
-        </div>
-        <p class="text-center pt-5 text-xl font-bold">{nick}</p>
-        <div class="text-center text-sm">
-          Ordinary person that like to destroying someone project and trying weird tech.
-        </div>
-      </div>
-    </div>
+  <div class="main-post-content">
+    <p>Hello World!</p>
+    <p>
+      <span>I'm the man with a bunch of </span>
+      <span class="text-[var(--color-nord-frost-3)] tip" data-tip="Try to refresh the browser and look up to the title 😉">nicks</span>
+      <span>. Want to reach me? Links are in the footer.</span>
+    </p>
 
-    <div class="flex md:border-l md:pt-0 pt-3 border-nord-polar-3 px-7">
-      <div class="m-auto">
-        <p class="text-xl text-center">Recent Posts</p>
-        <div class="text-sm text-center">
-          {
-            posts.map((post) => (
-              <p>
-                <span>[ {post.date} ]</span>
-                <br/>
-                <a class="mx-auto max-w-[35ch] line-clamp-1" href={`/blog/${post.slug}`}>{post.title}</a>
-              </p>
-            ))
-          }
-        </div>
+    <hr class="max-w-1/2 mx-auto my-10" />
+
+    <h1>Today I Learned</h1>
+    <p>
+      <span>Lorem ipsum dolor sit amet</span>
+      <br />
+      <span class="text-sm text-right !w-full block">Monday, 01 January 2027</span>
+    </p>
+
+    <hr class="max-w-1/2 mx-auto my-10" />
+
+    <h1>Recent Posts</h1>
+    {posts.map(v => (
+      <div class="flex max-md:flex-col md:gap-5 justify-between max-md:mt-2">
+        <a href={`/blog/${v.slug}`} class="md:max-w-2/3 max-md:text-center">{v.title}</a>
+        <span class="max-md:text-center !max-md:w-full">[ {v.date} ]</span>
       </div>
-    </div>
+    ))}
   </div>
 </BaseLayout>

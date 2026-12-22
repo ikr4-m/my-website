@@ -29,8 +29,13 @@ const {
 
 const resolvedOgTitle = ogTitle ?? title
 const resolvedOgDescription = ogDescription ?? description
-const fullTitle = pageTitle ?? `Ikram's Website - ${title}`
+const fullTitle = pageTitle ?? `${title} | munn.sh`
 const year = new Date().getFullYear()
+
+const webBanner = [
+  { link: '/', src: '/badge/web_banner_8831.gif', alt: 'My Banner' },
+  { link: 'https://notbyai.fyi/#not-by-ai-mission', src: '/badge/Written-By-Human-Not-By-AI-Badge-black.png', alt: 'Written By Human' },
+]
 ---
 
 <!doctype html>
@@ -67,7 +72,7 @@ const year = new Date().getFullYear()
 	</head>
 	<body class="bg-nord-snow-1">
     <div class="md:container md:mx-auto md:w-3/4 lg:w-3/5 xl:w-1/2 p-3 text-nord-polar-1 xl:text-xl">
-			<div class="md:flex max-md:flex-col md:justify-between">
+			<div class="md:flex max-md:flex-col md:justify-between pt-4">
 				<p class="md:text-4xl text-2xl md:text-left text-center text-nord-polar-0">
 					{title}
 				</p>
@@ -85,17 +90,17 @@ const year = new Date().getFullYear()
 					</nav>
 				</div>
 			</div>
-			<div class="block h-px bg-nord-polar-0 mt-2 md:mt-1 mb-5"></div>
+      <div class="block h-px bg-nord-polar-0 mt-2 md:mt-1 mb-8" />
 
 			<slot />
 
-			<div class="block h-px bg-nord-polar-0 mb-1 mt-5"></div>
-			<div class="md:flex max-md:flex-col md:justify-between">
-				<p class="md:text-left text-center text-nord-polar-3 my-auto">
+      <div class="block h-px bg-nord-polar-0 mb-1 mt-8" />
+			<div class="!text-lg md:flex max-xl:flex-col md:justify-between">
+				<p class="xl:text-left text-center text-nord-polar-3 my-auto">
 					(C) 2023 - {year} - Made with ❤️.
 				</p>
 				<div class="flex my-auto">
-					<nav class="chrome-links md:ml-auto md:mr-0 m-auto" aria-label="Social">
+					<nav class="chrome-links xl:ml-auto xl:mr-0 m-auto" aria-label="Social">
 						{footerMenu.map((footer, i) => (
 							<>{i > 0 ? <Sep /> : null}<a
 								href={footer.link}
@@ -106,6 +111,13 @@ const year = new Date().getFullYear()
 					</nav>
 				</div>
 			</div>
+      <div class="flex flex-wrap my-4 justify-center align-center gap-5">
+        {webBanner.map(v => (
+          <a class="my-auto" href={v.link} target="_blank" rel="noopener noreferrer">
+            <img src={v.src} alt={v.alt} width="128" height="71" class="my-auto" />
+          </a>
+        ))}
+      </div>
 		</div>
 	</body>
 </html>

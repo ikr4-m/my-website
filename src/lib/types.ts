@@ -12,7 +12,15 @@ export interface PostMeta extends PostFrontmatter {
 	slug: string
 }
 
-export type WebsiteNavigator = 'lost' | 'index' | 'blog' | 'categories'
+export type WebsiteNavigator = 
+  'lost'
+  | 'index'
+  | 'blog'
+  | 'categories'
+  | 'services'
+  | 'til'
+  | 'about'
+  | 'lab'
 
 export interface HeaderFooterMenu {
 	name: string
