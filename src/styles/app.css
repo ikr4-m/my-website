@@ -117,6 +117,10 @@ button:hover {
 			@apply text-nord-aurora-0;
 		}
 	}
+
+  hr {
+    @apply my-3;
+  }
 }
 
 /* Tooltip typeshit */
