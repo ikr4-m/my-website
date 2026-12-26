@@ -1,9 +1,9 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro'
-import Sep from '../../components/Sep.astro'
-import randomizeNickname from '../../lib/randomizeNickname'
-import { fetchLatestGitCommit } from '../../lib/git'
-import { GitRepositoryUrl } from '../../lib/consts'
+import BaseLayout from '../layouts/BaseLayout.astro'
+import Sep from '../components/Sep.astro'
+import randomizeNickname from '../lib/randomizeNickname'
+import { fetchLatestGitCommit } from '../lib/git'
+import { GitRepositoryUrl } from '../lib/consts'
 
 const nick = randomizeNickname()
 
@@ -30,9 +30,9 @@ const latestGit = await fetchLatestGitCommit()
 <BaseLayout title="~/about" location="about">
   <div class="main-post-content">
     <p>
-    <span>Hello, I'm Ikramullah "</span>
+    <span>Hello, I'm </span>
       <span class="text-[var(--color-nord-frost-3)] tip" data-tip="Try to refresh the browser and look up to the title 😉">{nick}</span>
-      <span>" Latif. Random man that including sleep as an important hobby.</span>
+      <span>. Random man that including sleep and doomscrolling as an important hobbies.</span>
     </p>
     <p>Love doing tinkering, engineering, and also gaming. Spending most of the time to create and destroy my/our/their project to satisfy my curiosity.</p>
 
@@ -58,7 +58,7 @@ const latestGit = await fetchLatestGitCommit()
       Built in Astro, Tailwind, with Nord color scheme, and Inconsolata.
     </p>
     <p>
-      AI Disclosure: <br />
+      AI Disclosure<br />
       Most of the time the logic, tech stack decision, content, and layout is written by myself. The commit message most of the time written by AI Agent. Docs exploration and grilling ideas also most of the time using AI Agents.
     </p>
     <h3>State of the site</h3>
